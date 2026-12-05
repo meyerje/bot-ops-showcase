@@ -57,3 +57,7 @@ The owner talks to the chief of staff and the eng lead. Builders never merge the
 ## License
 
 MIT. See `LICENSE`.
+
+## Author
+
+Jason Meyer. On X: [@JSON_Meyer](https://x.com/JSON_Meyer)
