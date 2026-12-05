@@ -18,6 +18,25 @@ One human owner. Seats do judgment work. Scripts and timers do the repeats. Mode
 - **Proof before done.** Every claim ships with a command and result, or a source and a date. Prefer a held draft over a broken ship.
 - **Private by default.** Nothing is reachable from outside the private network unless the owner clears that specific exposure. An unguessable URL still counts as public.
 
+## How work flows
+
+```mermaid
+flowchart TD
+    O[Owner] -->|asks and clears walls| CoS[Chief of Staff]
+    CoS -->|routes build asks| Lead[Eng Lead]
+    Lead -->|briefs| Dev[Dev seat]
+    Lead -->|briefs| Infra[Infra seat]
+    Lead -->|briefs| Design[Design seat]
+    Dev -->|receipt: branch, sha, tests| Lead
+    Infra -->|receipt| Lead
+    Design -->|receipt| Lead
+    Lead -->|fast-forward merge with proof| Main[(main)]
+    Ops[Ops seats on schedules] -->|results only, quiet when nothing changed| O
+    CoS -.->|anything at a wall| O
+```
+
+The owner talks to the chief of staff and the eng lead. Builders never merge their own work. Ops seats report only when there is a result.
+
 ## What's in this repo
 
 - `templates/house-rules.md` -- walls, git, proof, handoff, automate-first, and how instructions change.
@@ -35,6 +54,6 @@ One human owner. Seats do judgment work. Scripts and timers do the repeats. Mode
 3. Fill a seat contract before you create a seat. Score it. Defer or kill the idea if it does not clear the bar.
 4. Keep production profiles, hostnames, accounts, and personal voice samples private.
 
-## Git identity
+## License
 
-Local commits in this checkout use a non-personal `.invalid` author identity. There is no remote. Nothing here is published until the owner says so.
+MIT. See `LICENSE`.
